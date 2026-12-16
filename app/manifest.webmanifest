@@ -1,0 +1,13 @@
+{
+  "name": "FESTIVO — Ёлка желаний",
+  "short_name": "FESTIVO",
+  "description": "Новогодняя интерактивная ёлка желаний",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#19040b",
+  "theme_color": "#5b0b18",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}
