@@ -1,0 +1,21 @@
+{
+  "name": "festivo-yolka-desktop",
+  "version": "1.0.0",
+  "description": "FESTIVO — Ёлка желаний",
+  "main": "main.js",
+  "author": "S&A Family Event",
+  "license": "UNLICENSED",
+  "scripts": { "dist:win": "electron-builder --win portable" },
+  "devDependencies": {
+    "electron": "^35.0.0",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "kz.safamilyevent.festivoyolka",
+    "productName": "FESTIVO — Ёлка желаний",
+    "directories": { "buildResources": "build", "output": "dist" },
+    "files": ["main.js", "app/**/*", "package.json"],
+    "win": { "icon": "build/icon.ico", "target": ["portable"] },
+    "portable": { "artifactName": "FESTIVO-Yolka-Setup-${version}.${ext}" }
+  }
+}
