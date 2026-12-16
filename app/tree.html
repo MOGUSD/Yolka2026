@@ -12,7 +12,7 @@
 <script>
 const API="https://pspnpozsuwxpwheookhk.supabase.co/functions/v1/yolka-api";
 const code=(new URLSearchParams(location.search).get("code")||"DEZCM2FL56").toUpperCase();
-const guestUrl="https://mogusd.github.io/Yolka2026/guest.html?code="+encodeURIComponent(code);
+const guestUrl="https://festivo-yolka.pages.dev/guest.html?code="+encodeURIComponent(code);
 document.querySelector("#qr").src="https://api.qrserver.com/v1/create-qr-code/?size=320x320&margin=8&data="+encodeURIComponent(guestUrl);
 const slots=[[28,20],[62,24],[16,40],[47,44],[76,46],[31,61],[60,66],[10,72],[84,72],[47,82]];
 async function refresh(){try{const r=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"gallery",event_code:code})});const j=await r.json();if(!r.ok)return;const root=document.querySelector("#ornaments");const old=new Map([...root.children].map(x=>[x.dataset.id,x]));(j.photos||[]).forEach((p,i)=>{let el=old.get(p.id);if(el){old.delete(p.id);return}const pos=slots[i%slots.length];el=document.createElement("div");el.className="ornament";el.dataset.id=p.id;el.style.left=pos[0]+"%";el.style.top=pos[1]+"%";const img=document.createElement("img");img.src=p.image_url;img.alt=p.guest_name||"Праздничное фото";el.append(img);root.append(el)});old.forEach(el=>el.remove())}catch(e){console.warn(e)}}
